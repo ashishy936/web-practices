@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login/Registration Section -->
+        <div id="authSection" class="section active">
+            <div class="auth-card">
+                <h1>Bank Management System</h1>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Login</h2>
+                    <input type="text" id="loginUsername" placeholder="Username" class="input-field">
+                    <input type="password" id="loginPassword" placeholder="Password" class="input-field">
+                    <button onclick="login()" class="btn btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="toggleAuth()">Create one</a></p>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="registerForm" class="auth-form">
+                    <h2>Create New Account</h2>
+                    <input type="text" id="regUsername" placeholder="Username" class="input-field">
+                    <input type="password" id="regPassword" placeholder="Password" class="input-field">
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm Password" class="input-field">
+                    <input type="email" id="regEmail" placeholder="Email" class="input-field">
+                    <input type="text" id="regPhone" placeholder="Phone Number" class="input-field">
+                    <input type="number" id="initialDeposit" placeholder="Initial Deposit Amount" class="input-field" min="0">
+                    <button onclick="register()" class="btn btn-primary">Create Account</button>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section">
+            <div class="dashboard-header">
+                <h1>Welcome, <span id="userName"></span>!</h1>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Balance Card -->
+                <div class="card">
+                    <h3>Account Balance</h3>
+                    <p class="balance">₹ <span id="balanceDisplay">0.00</span></p>
+                    <p class="account-number">Account: <span id="accountNumberDisplay"></span></p>
+                </div>
+
+                <!-- Account Info Card -->
+                <div class="card">
+                    <h3>Account Information</h3>
+                    <p><strong>Name:</strong> <span id="fullNameDisplay"></span></p>
+                    <p><strong>Email:</strong> <span id="emailDisplay"></span></p>
+                    <p><strong>Phone:</strong> <span id="phoneDisplay"></span></p>
+                </div>
+            </div>
+
+            <div class="operations-grid">
+                <!-- Deposit Section -->
+                <div class="operation-card">
+                    <h3>Deposit Money</h3>
+                    <input type="number" id="depositAmount" placeholder="Enter amount" class="input-field" min="0" step="0.01">
+                    <button onclick="deposit()" class="btn btn-primary btn-block">Deposit</button>
+                </div>
+
+                <!-- Withdraw Section -->
+                <div class="operation-card">
+                    <h3>Withdraw Money</h3>
+                    <input type="number" id="withdrawAmount" placeholder="Enter amount" class="input-field" min="0" step="0.01">
+                    <button onclick="withdraw()" class="btn btn-primary btn-block">Withdraw</button>
+                </div>
+
+                <!-- Transfer Section -->
+                <div class="operation-card">
+                    <h3>Transfer Money</h3>
+                    <input type="text" id="transferAccountNumber" placeholder="Recipient Account Number" class="input-field">
+                    <input type="number" id="transferAmount" placeholder="Enter amount" class="input-field" min="0" step="0.01">
+                    <button onclick="transfer()" class="btn btn-primary btn-block">Transfer</button>
+                </div>
+
+                <!-- Check Balance Section -->
+                <div class="operation-card">
+                    <h3>Quick Balance Check</h3>
+                    <button onclick="checkBalance()" class="btn btn-info btn-block">View Balance</button>
+                    <p id="balanceMessage" class="message"></p>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transactions-card">
+                <h2>Transaction History</h2>
+                <div id="transactionList" class="transaction-list">
+                    <p class="no-transactions">No transactions yet</p>
+                </div>
+            </div>
+
+            <!-- Mini Statements -->
+            <div class="mini-statement">
+                <h3>Account Summary</h3>
+                <p id="accountSummary" class="summary-text">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert/Message Container -->
+    <div id="alertBox" class="alert-box"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
